@@ -1,6 +1,6 @@
 # Mono
 
-A monochromatic theme for Ghostty, foot, Helix, Yazi, gitui, zathura, mako, bottom, aerc, GTK, Qt and Claude Code, in a dark
+A monochromatic theme for Ghostty, foot, Helix, Yazi, gitui, zathura, mako, bottom, aerc, qutebrowser, GTK, Qt and Claude Code, in a dark
 and a light variant. Every color is a
 shade of one hue that you choose, so colors differ only in lightness and chroma. Without a hue, Mono is black and white:
 eleven grays, bold and italic.
@@ -304,6 +304,18 @@ Set `styleset-name=mono-dark` (or `mono-light`) under `[ui]` in `aerc.conf`. The
 colors, the selection underlined in `ink`, unread mail in `ink` and bold, read mail `muted`, flagged and
 marked mail `soft`. Its `[viewer]` section colors mail through aerc's `colorize` filter: links and quotes in `soft`,
 deeper quotes fading to `faint`.
+
+**qutebrowser**
+
+```sh
+mkdir -p ~/.config/qutebrowser/mono
+cp build/qutebrowser/* ~/.config/qutebrowser/mono/
+```
+
+In `~/.config/qutebrowser/config.py`, `config.source("mono/mono-dark.py")` (or `mono-light.py`). Flat: the selected tab,
+completion item and menu entry are rows in `bg4` with the text in `ink`, matches and the progress `soft`, hints `ink`
+on `paper` with a border in `soft`. Web pages get `prefers-color-scheme` of the variant, from qutebrowser's next start,
+and `paper` as background until they draw their own. To switch, source the other file and run `:config-source`.
 
 **Palette for scripts**
 

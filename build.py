@@ -111,6 +111,7 @@ OUTPUTS = [
     ("qt6ct.conf", "qt6ct/{name}.conf"),
     ("bottom.toml", "bottom/{name}.toml"),
     ("aerc", "aerc/{name}"),
+    ("qutebrowser.py", "qutebrowser/{name}.py"),
 ]
 
 

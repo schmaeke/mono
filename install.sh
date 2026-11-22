@@ -98,6 +98,12 @@ else
     echo "aerc: not found, skipped"
 fi
 
+if command -v qutebrowser >/dev/null 2>&1; then
+    install_theme qutebrowser "$config/qutebrowser/mono" "$out"/qutebrowser/*
+else
+    echo "qutebrowser: not found, skipped"
+fi
+
 if command -v claude >/dev/null 2>&1; then
     install_theme "Claude Code" "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/themes" "$out"/claude-code/*
 else
