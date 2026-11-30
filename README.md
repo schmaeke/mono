@@ -21,6 +21,7 @@ ones and your configuration stays as it is. Apart from `--image`, the script nee
 | `--chroma` | 1            | Color strength, from 0 (gray) to 2                                            |
 | `--tint`   | 1            | Paper lift, from 0 (pure black or white) to 1.5                               |
 | `--image`  | none         | Take hue, chroma and tint from an image (see below)                           |
+| `--color`  | none         | Take them from a flat color, `rrggbb` or `#rrggbb`, as from an image of it    |
 | `--out`    | `build`      | Output directory                                                              |
 
 Without `--hue`, the script builds the gray theme, with chroma and tint 0. `--tint` also works without a hue and gives
@@ -46,6 +47,10 @@ python3 build.py --image ~/Pictures/wallpaper.jpg
 Options given next to `--image` override what it finds: `--image wallpaper.jpg --hue 30` keeps the image's chroma and
 tint. The `Built with` line in each theme file records the numbers, not the image, so the build can be repeated without
 it.
+
+For a wallpaper of one flat color, `--color 3b5b7a` (or `'#3b5b7a'`) does the same for that color, as if it were an
+image of only that color: its hue, its chroma, and a tint from its lightness. A gray color gives the gray theme. It
+needs no Pillow.
 
 Reading the image needs the [Pillow](https://pypi.org/project/pillow/) package. It reads JPEG, PNG, WebP, TIFF and most
 other formats; HEIC images, which macOS uses for its wallpapers, also need

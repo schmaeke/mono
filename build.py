@@ -5,6 +5,7 @@
     python3 build.py --hue 250                          # blue
     python3 build.py --hue 250 --chroma 0.6 --tint 0    # weaker blue on pure black and white
     python3 build.py --image wallpaper.jpg              # all three numbers from an image
+    python3 build.py --color 3b5b7a                     # ... or from a flat colour
 
 The themes are always called mono-dark and mono-light, so a rebuild with other
 colours replaces the installed ones without any change to the configuration.
@@ -275,6 +276,15 @@ def load_image(path):
     return [tuple(data[i:i + 3]) for i in range(0, len(data), 3)]
 
 
+def parse_colour(text):
+    """The sRGB pixel of rrggbb or #rrggbb, for a wallpaper of one colour."""
+    m = re.fullmatch(r"#?([0-9a-fA-F]{6})", text.strip())
+    if not m:
+        raise argparse.ArgumentTypeError(f"not a colour as rrggbb or #rrggbb: {text}")
+    x = m.group(1)
+    return tuple(int(x[i:i + 2], 16) for i in (0, 2, 4))
+
+
 def hue_distance(h1, h2):
     return abs((h1 - h2 + 180) % 360 - 180)
 
@@ -367,14 +377,20 @@ def main():
     parser.add_argument("--hue", type=float, help="OKLCH hue in degrees; leave out for the gray theme")
     parser.add_argument("--chroma", type=float, help="colour strength, 0 to 2 (default 1 with a hue, 0 without)")
     parser.add_argument("--tint", type=float, help="paper lift, 0 to 1.5 (default 1 with a hue, 0 without)")
-    parser.add_argument("--image", type=Path, help="take hue, chroma and tint from an image; options above override")
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--image", type=Path, help="take hue, chroma and tint from an image; options above override")
+    source.add_argument("--color", type=parse_colour, metavar="RRGGBB",
+                        help="take them from a flat colour, as from an image of only that colour")
     parser.add_argument("--out", type=Path, default=ROOT / "build", help="output directory (default: build)")
     args = parser.parse_args()
 
-    if args.image is not None:
-        found = analyse(load_image(args.image))
+    if args.image is not None or args.color is not None:
+        if args.image is not None:
+            name, found = args.image.name, analyse(load_image(args.image))
+        else:
+            name, found = "#%02x%02x%02x" % args.color, analyse([args.color])
         hues = ", ".join(f"{h:.0f} ({share:.0%})" for h, share in found["hues"]) or "none"
-        print(f"{args.image.name}: hue {found['hue']}, chroma {found['chroma']:g}, tint {found['tint']:g}"
+        print(f"{name}: hue {found['hue']}, chroma {found['chroma']:g}, tint {found['tint']:g}"
               f" (strongest hues: {hues})")
         for key in ("hue", "chroma", "tint"):
             if getattr(args, key) is None:
