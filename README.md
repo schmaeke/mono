@@ -1,6 +1,6 @@
 # Mono
 
-A monochromatic theme for Ghostty, foot, Helix, Yazi, gitui, zathura, mako, bottom, aerc, GTK, Qt and Claude Code, in a dark
+A monochromatic theme for Ghostty, foot, Helix, duo, gitui, zathura, mako, bottom, aerc, GTK, Qt and Claude Code, in a dark
 and a light variant. Every color is a
 shade of one hue that you choose, so colors differ only in lightness and chroma. Without a hue, Mono is black and white:
 eleven grays, bold and italic.
@@ -146,24 +146,19 @@ theme = "mono-dark"
 The theme leaves the editor background to the terminal, so a transparent terminal stays transparent in Helix. Use it
 in a terminal with the matching Mono theme, whose background is the paper color.
 
-**Yazi**
+**duo**
 
 ```sh
-cp -R build/yazi/* ~/.config/yazi/flavors/
+mkdir -p ~/.config/duo
+cp build/duo/* ~/.config/duo/
+ln -sfn mono-dark ~/.config/duo/colors    # or mono-light
 ```
 
-In `~/.config/yazi/theme.toml`:
-
-```toml
-[flavor]
-dark = "mono-dark"
-light = "mono-light"
-```
-
-Yazi picks the flavor that matches the terminal's background. Icons have no color of their own and take the color of the
-file name: directories in bold `ink`, files in `text`, media and documents in `soft`, archives in `muted`. The hovered
-file is a row in `bg4` (`bg3` in the parent and preview columns), as is the selection in the popups' lists. Code previews
-use the flavor's `tmtheme.xml`, which sets code in the same four inks as the Helix theme.
+duo reads `~/.config/duo/colors` when it starts and again on `SIGUSR1` (`pkill -USR1 -x duo`), so linking the file
+to the other variant and signalling duo switches it at once. Reading colors from a file is not part of duo itself but
+of a patch that mono-desktop applies to it. Names come in two inks: directories in bold `ink`, files and programs in
+`text`, links in `muted`, marked names in `soft`. The cursor is a row in `bg4` (`bg3` in the other pane), borders are
+`rule`, and the focused pane's border and title carry the hue in `soft`.
 
 **gitui**
 

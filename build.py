@@ -96,8 +96,6 @@ CLAUDE_CODE = {
 OUTPUTS = [
     ("ghostty", "ghostty/{name}"),
     ("helix.toml", "helix/{name}.toml"),
-    ("yazi.toml", "yazi/{name}.yazi/flavor.toml"),
-    ("tmtheme.xml", "yazi/{name}.yazi/tmtheme.xml"),
     ("gitui.ron", "gitui/{name}.ron"),
     ("tmtheme.xml", "gitui/{name}.tmTheme"),
     ("claude-code.json", "claude-code/{name}.json"),
@@ -111,6 +109,7 @@ OUTPUTS = [
     ("qt6ct.conf", "qt6ct/{name}.conf"),
     ("bottom.toml", "bottom/{name}.toml"),
     ("aerc", "aerc/{name}"),
+    ("duo", "duo/{name}"),
 ]
 
 

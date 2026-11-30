@@ -1,0 +1,21 @@
+# {{title}} for duo
+# Built with: {{command}}
+#
+# duo reads ~/.config/duo/colors at start and again on SIGUSR1: link this
+# file there (mono-desktop's mono-scheme does, and signals running duos).
+# Names in two inks: directories in ink (bold), files and programs in text,
+# links in muted, marked names in the hue (soft). The cursor is a row in bg4,
+# bg3 in the other pane; borders are rules, the focused pane's in the hue.
+# Errors are ink, as there is no red.
+
+file={{text|bare}}
+dir={{ink|bare}}
+link={{muted|bare}}
+exec={{text|bare}}
+mark={{soft|bare}}
+dim={{muted|bare}}
+border={{rule|bare}}
+active={{soft|bare}}
+cursor={{bg4|bare}}
+cursor_dim={{bg3|bare}}
+error={{ink|bare}}

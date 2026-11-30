@@ -34,10 +34,11 @@ else
     echo "Helix: not found, skipped"
 fi
 
-if command -v yazi >/dev/null 2>&1; then
-    install_theme Yazi "${YAZI_CONFIG_HOME:-$config/yazi}/flavors" "$out"/yazi/*
+# duo reads ~/.config/duo/colors: link that to the variant you want.
+if command -v duo >/dev/null 2>&1; then
+    install_theme duo "$config/duo" "$out"/duo/*
 else
-    echo "Yazi: not found, skipped"
+    echo "duo: not found, skipped"
 fi
 
 if command -v gitui >/dev/null 2>&1; then

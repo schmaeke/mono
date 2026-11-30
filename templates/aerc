@@ -2,7 +2,7 @@
 # Built with: {{command}}
 #
 # A styleset: install it to ~/.config/aerc/stylesets and name it in aerc.conf
-# (styleset-name). Flat like the Yazi flavor: no background colours, so the
+# (styleset-name). Flat like the duo theme: no background colours, so the
 # terminal's paper shows through, and the selection underlined in ink. Unread
 # mail is in ink and bold, read mail muted, flagged and marked mail soft.
 
